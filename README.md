@@ -6,7 +6,7 @@ A free folder with a Claude skill and finished scenes: you write one sentence, C
 
 [Download the two big scenes (156 MB)](https://github.com/grawwww-studio/grawwww-scenes-in-code/releases/latest/download/grawwww-scenes-in-code-big-scenes.zip), if you want them: the jellyfish and the lanterns as Blender files. They are extra.
 
-Video: VIDEO_URL_SLOT
+Video: https://youtu.be/iTVArJn01fo
 
 ![A giant clockwork owl with open wings on a snowy roof at night](images/owl.jpg)
 
