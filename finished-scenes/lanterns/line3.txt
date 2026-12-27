@@ -1,0 +1,2 @@
+Line sent to Claude:
+Fix the light first: one main light, shadows in the opposite colour, then haze.

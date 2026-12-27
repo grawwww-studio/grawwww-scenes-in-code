@@ -1,0 +1,2 @@
+Line sent to Claude:
+Render stills of the first, middle and last frame, small and fast. Look at them and tell me what's wrong.

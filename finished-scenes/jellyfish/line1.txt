@@ -1,0 +1,2 @@
+Line sent to Claude:
+Write a Blender shot as one Python script. Shot: a jellyfish the size of a ship drifts between the towers of a sleeping city at night.

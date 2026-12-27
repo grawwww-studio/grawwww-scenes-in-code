@@ -1,0 +1,131 @@
+START HERE        Licence of our files: MIT, paid work included (see LICENSE)
+
+TWO FOLDERS
+  short-film-kit    this one. Open THIS folder with Claude and make your own shot.
+  finished-scenes   next to it: the owl of the video (owl.blend, the code and the whole chat) and the other
+                    scenes. Do not open it with Claude while you make yours.
+
+TESTED
+  Claude making a shot: on Linux, with Blender 4.5.14. The owl, whale, jellyfish, lanterns and cathedral
+  files draw on Blender 5.3.1 too (on Linux). Blender does not have to be open, and you install nothing
+  inside it (no add-on).
+
+WHAT TO EXPECT
+  We ran Blender 4.5.14 and 5.3.1.
+  The finished owl lies in the other folder (finished-scenes). Claude does not see it while you work in
+  short-film-kit, so you get your own owl, not ours.
+  Claude's script is the original of your scene. Changes you make by hand in Blender are lost when
+  Claude writes the scene again: save your own file under another name.
+
+You need two things
+  Blender (free):  https://www.blender.org/download/
+      The button there gave 5.3 on 24 December 2026. Our owl was made on 4.5.
+      The sample scenes also ran on 5.2 and 5.3.
+      Intel Mac: Blender 5.0 and later do not run on it. Use Blender 4.5 LTS.
+  Claude, on a paid plan (Pro, Max, Team or Enterprise).
+      No paid plan? Open FREE-CHAT.txt: the free chat writes the script and you press Run.
+
+WITH THE CLAUDE DESKTOP APP
+(Steps from Anthropic's guide: https://code.claude.com/docs/en/desktop-quickstart .
+ We have not run the app ourselves: we ran Claude Code in a terminal.)
+  1. Install Blender.
+  2. Install the Claude app (https://claude.com/download), open it and sign in.
+  3. Unzip the download. The folder to open is short-film-kit.
+  4. Click Code, a tab at the top of the sidebar.
+  5. In the row under the box where you type, choose Local (it means: on your computer),
+     then open the short-film-kit folder. If you see that row above the box, you have the
+     earlier layout: make the same two choices there.
+  6. Paste this and press Enter:
+
+Write a Blender shot as one Python script. Shot: a clockwork owl the size of a house wakes up on the snowy roofs of a mountain village at night.
+
+  When it asks you to approve something, approve file changes in this folder, the finder and Blender.
+
+WITH A TERMINAL
+(Tried on Linux.)
+  1. Install Blender and Claude Code.
+       Mac and Linux:        curl -fsSL https://claude.ai/install.sh | bash
+       Windows, PowerShell:  irm https://claude.ai/install.ps1 | iex
+  2. Unzip the download. The folder to open is short-film-kit.
+  3. Open a terminal in the folder.
+       Windows: open the folder, click the address bar, type powershell, press Enter.
+       Mac: open Terminal, type cd and a space, drag the folder into the window, press Enter.
+       Linux: right-click in the folder, Open in Terminal.
+  4. Type this and press Enter:
+       claude
+     The first time, it asks you to log in.
+  5. It asks "Trust this folder?". The selected answer is "No, exit".
+     Press the down arrow to "Yes, I trust this folder", then Enter.
+  6. Paste this and press Enter:
+
+Write a Blender shot as one Python script. Shot: a clockwork owl the size of a house wakes up on the snowy roofs of a mountain village at night.
+
+  Before it runs a command it asks "Do you want to proceed?". Answer 1 (Yes).
+
+IF CLAUDE CANNOT FIND BLENDER, paste one of these lines
+  Windows:  Blender is at C:\Program Files\Blender Foundation\Blender 4.5\blender.exe
+            (change 4.5 to the number of the version you installed)
+  Mac:      Blender is at /Applications/Blender.app
+
+HOW OFTEN DOES IT ASK?
+  The mode menu, in the same row as Local and the folder, decides. In Manual, Claude asks before every file change and
+  every command: counted in our logs, about 30 to 50 questions for one owl. In Accept edits it saves
+  its own files and asks before commands only: about 8 to 15. You can change the mode at any time.
+
+NO FAST GRAPHICS CARD?
+  When Claude offers the full render, type:
+  Too slow for this computer. Make a small clip first.
+  Without a graphics card, on an Intel i3-12100F held to 2 of its 8 threads, our small clip
+  (480 x 270, 120 frames) took 41 minutes on a busy computer, and 20 the second time. The full clip
+  at 960 x 540, with 4 threads, needed about a minute a frame, so about 4 hours: we stopped it after
+  six frames.
+
+A MAC WITH AN M CHIP?
+  Blender uses its graphics, but it is not as fast as a big graphics card. Ask for the small clip first.
+  On our Mac with an M2 chip, one frame of the owl took about 8 seconds at 480 x 270
+  and about 26 seconds at 960 x 540.
+
+WHAT IT COSTS
+  Blender and this folder are free. Claude needs a paid plan. Claude Pro was $20 a month before tax
+  on 24 December 2026. Each plan has usage limits. When you reach one, wait until it resets and go on
+  in the same chat. Extra credits are optional: you only pay for them if you buy them.
+  We do not know how many owls fit into the limits of the smallest plan. We used a bigger one.
+  To give you an idea: at Claude's public pay-as-you-go prices, this owl comes to about 3 dollars,
+  and one change, like the dawn, to about 90 cents more.
+  No plan? The owl's Blender file opens without Claude.
+
+WHICH MODEL
+  We made the owl with Claude Opus 5.6. The free plan's model, Claude Sonnet 5.6, also wrote an owl
+  from the same sentence, not the same one.
+
+THE CLIP HAS NO SOUND
+  Blender gives you a silent clip. The sound in the video is ours: free recordings, put under the clip.
+
+WHAT HAPPENS NEXT
+  It writes a Python file, renders small pictures, looks at them and fixes what is wrong.
+  The pictures land in this folder. Rendering takes minutes, longer without a graphics card. Wait.
+  When you like the pictures, type:  Now render the whole clip.
+  The other requests are in REQUESTS.txt. Finished scenes are next door, in finished-scenes.
+
+WHERE IS MY CLIP?
+  It is an .mp4 file in this same folder (short-film-kit). Claude tells you its name, and the name of
+  the Blender file (.blend) it saves beside it.
+
+CHANGING IT BY HAND IN BLENDER
+  In the owl every feather has its own keyframes; there is no rig. To pose a wing by hand you edit
+  keys, or you ask Claude.
+  Claude rebuilds the scene from its script, so what you move by hand is not in the script and the
+  .blend is written again. Save your edited file under another name, and tell Claude what you changed.
+  To render a .blend by hand, pick your graphics card once in Edit > Preferences > System.
+
+STORY CHECK, for a short film
+  Open an incognito chat (the ghost icon in the Claude app). Paste this, and then your shots,
+  numbered, with only what the viewer sees and hears. Do not explain why anything happens.
+
+  You know nothing about this film. Below is only what a viewer sees and hears.
+  Retell the story in five sentences.
+  Then list what makes no sense, worst first, five at most: things that happen for no reason, or a character ignoring an easier way.
+  Give the shot and the viewer's question.
+  If it all makes sense, say so.
+
+We tested this on Linux, and Blender on a Mac. Windows: not tested.

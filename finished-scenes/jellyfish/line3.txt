@@ -1,0 +1,4 @@
+Line sent to Claude:
+Fix the light first: one main light, shadows in the opposite colour, then haze.
+
+Note: Sent twice. The first wording («warm sun») turned the night into day; this second wording was sent from the end of line 2.

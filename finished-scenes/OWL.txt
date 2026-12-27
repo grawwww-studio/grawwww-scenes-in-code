@@ -1,0 +1,8 @@
+Licence: MIT, paid work included (see LICENSE).
+The owl of the video: owl.blend (the scene, with its real keyframes: press play), owl_scene.py (the code Claude wrote, called scene.py in the chat) and chat.md (the whole conversation); no downloaded models or textures.
+Made on Blender 4.5.14; owl.blend also opens on 5.3, and in owl_scene.py we changed only the glow lines so that it runs on Blender 5.
+To render: open owl.blend in Blender and press Ctrl+F12, or run: blender -b --factory-startup --python owl_scene.py -- --size 1920x1080
+owl_dawn.py is the sunrise version (sentence typed: Make it dawn, with the first sun on the owl.).
+whale.blend is the whale scene ready to open and play (textures packed, CC0, see LICENCES.md); opens on 4.5 and 5.3.
+kettle.blend and kettle.py: a red kettle on an old stove, from three messages: one sentence (Shot: a red kettle starts to steam on an old stove.), yes, and yes.
+One line added by us to the scripts: clean the grain on the card.

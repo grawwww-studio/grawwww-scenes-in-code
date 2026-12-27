@@ -1,0 +1,39 @@
+The owl in the video started from this one sentence:
+
+Write a Blender shot as one Python script. Shot: a clockwork owl the size of a house wakes up on the snowy roofs of a mountain village at night.
+
+For your own shot, fill in what is in [brackets]:
+
+Write a Blender shot as one Python script. Shot: [your subject, the place, what moves].
+
+When Claude offers the full render, you can answer "yes", or ask for the small clip first.
+
+Then paste what you need, one request at a time, and look at the pictures between them:
+
+Keep the look. List every mistake and when it happens. Fix them.
+
+Now render the whole clip.
+
+Fix the light first: one main light, shadows in the opposite colour, then haze.
+
+Give [your character] one habit: [what it always does]. Repeat it in every shot.
+
+Too slow for this computer. Make a small clip first.
+
+Join these shots and put this sound under them: shot1.mp4, shot2.mp4, whale.wav
+
+Examples of changes:
+
+Make it dawn, with the first sun on the owl.
+
+Change the owl into a fox. Keep the village, the snow and the way it wakes up.
+
+The fox needed a second message:
+
+Keep its ears up from the first frame, so anyone can see it's a fox while it sleeps. And leave a print in the snow where it was lying.
+
+Two other shots of the video started from these sentences:
+
+Write a Blender shot as one Python script. Shot: a red kettle starts to steam on an old stove.
+
+Write a Blender shot as one Python script. Shot: an old man ties his shoelaces on a train platform, close on his hands.

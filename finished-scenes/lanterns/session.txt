@@ -1,0 +1,3 @@
+A new Claude session (claude-opus-5-6) with no notes, in an empty folder. Besides the lines, it was given this standing note and the script it mentions:
+
+Blender 4.5 is available only through ./render.sh FRAMES WIDTH HEIGHT SAMPLES (example: ./render.sh 1,96,192 960 540 32). It runs shot.py from this folder headless on an RTX 4090, without network; the four values reach shot.py as the environment variables FRAMES, W, H and SPP. Write images to out/. Shots are 24 fps. Work only in this folder. Run render.sh in the foreground, one call at a time; it can wait for the graphics card, which is normal. Every Bash call must be exactly one command.

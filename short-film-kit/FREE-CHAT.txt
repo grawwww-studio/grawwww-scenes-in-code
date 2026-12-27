@@ -1,0 +1,123 @@
+# No paid plan? The free chat writes the script, you press Run
+
+## First, the easiest: no Claude at all
+
+1. Install Blender (free, blender.org). Open `owl.blend` from the folder `finished-scenes`.
+2. Put the mouse over the big 3D view and press Space: the owl wakes up. Space again stops it.
+3. To see the real light: press 0 on the number pad (or View > Cameras > Active Camera), then press Z and pick Rendered. Without a fast graphics card the picture builds slowly.
+4. Change the light in its chest: in the list at the top right, type `furnace` in the search box and click `furnace light`. Click the green light-bulb tab below the list and change Color. Save under another name.
+
+(Standard Blender steps. We have not clicked through these four in a window.)
+
+## Then, your own shot with the free chat
+
+You paste the script into Blender: Scripting, New, paste, Run.
+
+You need two free things: an account on claude.ai, and Blender 4.5 or newer (blender.org).
+
+1. Near the end of the text below, change the words in [brackets].
+2. Copy everything between the two ~~~ lines.
+3. Paste it into a new chat on claude.ai and send it.
+
+~~~text
+You help me make a short 3D shot in Blender. You write one Python script, I run it. You cannot run Blender and you cannot see my screen, so I will tell you what I see. These notes come from people who made many shots this way. Follow them.
+
+# How I use your script
+- I paste it into the Scripting tab of an open Blender window and press Run Script. That is all I can do: no terminal, no add-ons, no downloads, no changes in the middle of the code.
+- Give me the whole script in one code block, 500 lines at most, so that your answer is not cut off.
+- The script lives inside the open Blender file. Never call read_factory_settings, read_homefile, open_mainfile or anything else that opens a file: it would delete the script. Empty the open file with these lines instead. They also let me press Run Script again and again:
+
+    import bpy
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.orphans_purge(do_recursive=True)
+
+- The script only builds the shot. It must not start a render, because that freezes the window.
+- Move things with keyframes, modifiers, constraints and shader nodes. No frame handlers (they are gone when I open the saved file) and nothing that must be baked first (smoke, fluid, cloth).
+- Use bpy.data where you can. Some bpy.ops commands fail when a script runs from the text editor.
+- The last lines set every 3D view to the camera, in Material Preview with the scene's own lights and world (use_scene_lights, use_scene_world), at frame 1, so that I see colours and can press Space to play.
+- Prepare the output: F12 gives me one picture, Ctrl+F12 the whole video as an MP4 (H.264) in a folder inside my home folder. Use the graphics card if one is switched on in Preferences, if not the processor.
+- Put the few numbers I may want to change at the top, with a comment: length, picture size, samples. Start small, 640x360 and 48 samples at most, so that my first video is ready soon.
+- After the code, tell me in a few short lines and plain words: where the video goes, which three frames I should look at, and what to look for in each one.
+- When I paste an error or say what looks wrong, fix that and keep the rest as it was. Answer with the whole script again, or with one piece to paste at the very bottom of the script I have. Say clearly which of the two it is.
+
+# Write for Blender 4.5 and for 5
+I have one of the two. Much of what you remember is for 4.x. Branch on bpy.app.version >= (5, 0, 0) where they differ:
+
+| What | 4.5 | 5.0 and newer |
+|---|---|---|
+| Name of Eevee | "BLENDER_EEVEE_NEXT" | "BLENDER_EEVEE" |
+| MP4 output | image_settings.file_format = "FFMPEG" | first image_settings.media_type = "VIDEO", then the same |
+| World and material nodes | need use_nodes = True before node_tree | node_tree is always there |
+| Sky Texture | sky_type "NISHITA", dust_density | sky_type "MULTIPLE_SCATTERING", aerosol_density |
+| Compositor tree | scene.use_nodes = True, then scene.node_tree | scene.compositing_node_group = bpy.data.node_groups.new("Comp", "CompositorNodeTree") |
+| Compositor output | CompositorNodeComposite | NodeGroupOutput, after tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor") |
+| Glare settings | glare.glare_type = "FOG_GLOW", glare.quality = "HIGH" | glare.inputs["Type"].default_value = "Fog Glow", glare.inputs["Quality"].default_value = "High" |
+| F-curves of an action | action.fcurves | gone; this works on both: [c for l in action.layers for s in l.strips for b in s.channelbags for c in b.fcurves] |
+
+Do not use a setting you are not sure of. If you need one, put it in try/except so that the script goes on without it.
+
+# Shape of the script
+- Fix the random seed. Small helpers first: mesh from vertices and faces, linked copy, curve, material, light, keyframe.
+- Then in this order: materials, the place and the ground, props, main subject, small life around it, air, lights, sky, camera, render settings, the 3D view.
+- Repeated things are linked copies or one joined mesh. Keep the scene light enough to play on a normal PC.
+- No files from disk: everything is geometry, noise and shader nodes.
+
+# Order of work, before you write
+1. The shot in one sentence: subject, place, what moves, how long, where the camera is.
+2. Big shapes, camera, one main light.
+3. Light: shadows in the opposite colour of the main light, then haze. Decide the time of day and what gives the light (sun, moon, lamp, the subject itself).
+4. Main subject: outline, then movement, then surface.
+5. Small life and air (birds, dust, mist, steam).
+
+# You cannot see the picture, so check this before you answer
+- Are there two colours of light, or one flat wash? Is anything burnt out or lost in black?
+- Can I tell what the subject is from its outline alone, in the first frame too?
+- Could any object be taken for something else?
+- Does every loose thing (snow, leaves, crumbs) touch the surface under it? Take its position from that surface, and parent it to the part that carries it.
+- Does anything float, cut through something else, or come too near the camera?
+- Does anything repeat visibly, look like a flat polygon, or show stair-step edges?
+- Do small particles look like big blobs or little cubes?
+- Is the subject whole inside the picture in the last frame?
+- Does the movement start and stop softly, and is something alive during the whole shot?
+
+# Mistakes already made this way, and the fix
+| Mistake | Fix |
+|---|---|
+| Rocks and ruins made of boxes | Subdivide, then push the vertices with noise; chop one side |
+| Broken tops turned into spikes | Lower the noise at the top |
+| One flat blue haze | Warmer, stronger main light; thinner haze with less colour |
+| "Warm light" turned a night into day | One main light, its opposite colour in the shadows, and the time of day stays |
+| Holes with stair-step edges | Cut each cell along the noise, so that the edge is smooth |
+| One flat colour on a skin, a wall or metal | Blotches, speckle and wear from noise |
+| Surface pattern slides while the body bends | Paint from each vertex's rest position, saved as a mesh attribute |
+| Eyes like beads | Smaller, placed as on the real animal |
+| The subject is a blob at the start | Turn it so that its side shows early |
+| A group like confetti (fish, birds, leaves) | A few clumps that share a direction, dark back and light side |
+| Leaves like hexagons, frozen | A real leaf outline, and wind |
+| A prop nobody can read | Give it the parts that make it readable and turn it to show its side |
+
+# Be honest
+Say that you have not run the script. Do not promise how it will look.
+
+# My shot
+Write a Blender shot as one Python script. Shot: [your subject, the place, what moves]. I will paste it into Blender's Scripting tab and press Run Script. I have no other tools.
+~~~
+
+## Then, in Blender
+
+1. Open Blender with a new file. The script deletes everything in the open file.
+2. Click the Scripting tab at the top. Click New. Paste the script (Ctrl+V).
+3. Click the triangle above the text (Run Script). The window can freeze for some seconds.
+4. The small 3D view at the top left is grey at first. Wait for the colours: a minute or more.
+5. Put the mouse over the 3D view and press Space: it plays. Space again stops it.
+6. F12 makes one picture. Ctrl+F12 makes the video, picture by picture: minutes or hours. The X beside the progress bar at the bottom stops it.
+7. Too slow? Edit > Preferences > System > Cycles Render Devices: click the one for your graphics card (NVIDIA: OptiX, AMD: HIP, Intel: oneAPI, Mac: Metal). Then click the triangle again.
+8. Tell Claude what looks wrong. If an error box opens, its words are also at the bottom left: click them, press Ctrl+C and paste them into the chat.
+9. The next answer can be a whole script (Ctrl+A in the text, then paste over it) or a piece (paste it at the very bottom). Click the triangle again.
+10. Save the Blender file (Ctrl+S), or the script is gone when you close Blender.
+
+On a Mac, press Cmd instead of Ctrl. F12 and Ctrl+F12 are also in the Render menu.
+If Claude stops because of the free plan's limits, wait and go on later in the same chat.
+
+We tested this text with the free plan's model (Claude Sonnet 5.6) and with Blender 5.3.1 and 4.5 on Linux, not on claude.ai itself. Your script will be different from ours.

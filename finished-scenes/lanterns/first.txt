@@ -1,0 +1,4 @@
+Line sent to Claude:
+Write a Blender shot as one Python script. Shot: thousands of paper lanterns rise from a river between the cliffs of a canyon at dusk.
+
+Note: The first render of the reply to line 1, before Claude looked at it and changed it. Nobody wrote to it in between.
